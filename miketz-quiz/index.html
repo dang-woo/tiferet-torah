@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>미케츠와 하누카, 말씀 시험지</title>
+<meta name="description" content="미케츠 주간과 하누카에서 예수님을 발견하기 · 20문항 · 다 풀고 채점하면 정답과 오답을 바로 확인할 수 있어요">
+<meta property="og:type" content="website"><meta property="og:site_name" content="TIFERET.TORAH"><meta property="og:url" content="https://dang-woo.github.io/tiferet-torah/miketz-quiz/"><meta property="og:title" content="미케츠와 하누카, 말씀 시험지"><meta property="og:description" content="미케츠 주간과 하누카에서 예수님을 발견하기 · 20문항 · 다 풀고 채점하면 정답과 오답을 바로 확인할 수 있어요"><meta property="og:image" content="https://dang-woo.github.io/tiferet-torah/miketz-quiz/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet"><style>
+:root{--bg:#f3f1e8;--card:#ffffff;--ink:#1b2a27;--muted:#5d6b67;--green:#0f2c2a;--green2:#1d4a43;--gold:#c9a447;--gold2:#f3e7c4;--ok:#1f7a4d;--okbg:#e6f4ec;--no:#b23a2e;--nobg:#fbeae7;--line:#dcd8c8}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans KR',system-ui,sans-serif;word-break:keep-all;line-height:1.65}
+header{background:var(--green);color:#fff;padding:36px 16px 30px;text-align:center}
+header .k{color:var(--gold);letter-spacing:.18em;font-size:12px;font-weight:700}
+header h1{font-family:'Noto Serif KR',serif;font-size:26px;margin:8px 0 6px;line-height:1.35}
+header p{margin:0;color:var(--gold2);font-size:15px}
+main{max-width:720px;margin:0 auto;padding:20px 16px 120px}
+.intro{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:18px;font-size:15px}
+.intro label{display:block;font-weight:700;margin:10px 0 6px}
+.intro input{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 12px;margin:14px 0;scroll-margin-top:70px}
+.q h2{font-size:17px;margin:0 0 12px;line-height:1.55;font-weight:700}
+.q h2 .n{display:inline-block;min-width:30px;color:var(--green2)}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;margin:7px 0;border:1.5px solid var(--line);border-radius:11px;cursor:pointer;font-size:16px;background:#fff}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .c{flex:none;width:24px;color:var(--green2);font-weight:700}
+.opt:has(input:checked){border-color:var(--green2);background:#eef4f1}
+.opt:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+.done .opt{cursor:default}
+.done .opt.right{border-color:var(--ok);background:var(--okbg)}
+.done .opt.wrong{border-color:var(--no);background:var(--nobg)}
+.mark{display:none;font-weight:700;font-size:15px;margin:6px 2px 2px}
+.done .mark{display:block}
+.mark.o{color:var(--ok)}.mark.x{color:var(--no)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(15,44,42,.97);color:#fff;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;justify-content:center}
+.bar .cnt{font-size:15px;color:var(--gold2)}
+button{font:inherit;font-weight:700;border:0;border-radius:11px;padding:12px 20px;cursor:pointer}
+.primary{background:var(--gold);color:var(--green)}
+.ghost{background:transparent;color:#fff;border:1.5px solid var(--gold)}
+#result{display:none;background:var(--green);color:#fff;border-radius:16px;padding:22px 18px;text-align:center;margin-bottom:8px}
+#result .big{font-family:'Noto Serif KR',serif;font-size:40px;color:var(--gold);margin:4px 0}
+#result .who{color:var(--gold2);font-size:15px}
+#result .list{margin-top:12px;font-size:14px;color:var(--gold2)}
+#result .list a{color:#fff}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
+@media (max-width:420px){header h1{font-size:23px}.q h2{font-size:16px}.opt{font-size:15px}}
+</style></head>
+<body>
+<header><div class="k">TIFERET.TORAH · 5787</div><h1>미케츠와 하누카,<br>말씀 시험지</h1><p>가려진 요셉, 눈을 여시는 빛 · 20문항</p></header>
+<main>
+<div id="result"><div class="who" id="who"></div><div class="big" id="score"></div><div id="sub"></div><div class="list" id="wrongs"></div></div>
+<div class="intro" id="intro">모두 같은 20문제입니다. 다 풀고 아래 <b>채점하기</b>를 누르면 맞은 문제와 틀린 문제, 그리고 정답이 바로 표시됩니다.
+<label for="name">이름 (선택)</label><input id="name" maxlength="20" placeholder="예: 김권사" autocomplete="off"></div>
+<form id="f" onsubmit="return false">
+<section class="q" id="q1"><h2><span class="n">1.</span>미케츠(מִקֵּץ)의 뜻으로 가장 알맞은 것은?</h2><label class="opt" data-i="0"><input type="radio" name="q0" value="0"><span class="c">①</span><span>이 년 후에</span></label><label class="opt" data-i="1"><input type="radio" name="q0" value="1"><span class="c">②</span><span>꿈을 꾸다</span></label><label class="opt" data-i="2"><input type="radio" name="q0" value="2"><span class="c">③</span><span>그 끝에서부터</span></label><label class="opt" data-i="3"><input type="radio" name="q0" value="3"><span class="c">④</span><span>다시 돌아오다</span></label><div class="mark"></div></section>
+<section class="q" id="q2"><h2><span class="n">2.</span>창 41:14에서 요셉이 끌려 나온 ‘옥’의 히브리어 ‘보르’는 37장에서 무엇과 같은 말일까요?</h2><label class="opt" data-i="0"><input type="radio" name="q1" value="0"><span class="c">①</span><span>형들이 요셉을 던진 구덩이</span></label><label class="opt" data-i="1"><input type="radio" name="q1" value="1"><span class="c">②</span><span>바로의 궁전</span></label><label class="opt" data-i="2"><input type="radio" name="q1" value="2"><span class="c">③</span><span>보디발의 집</span></label><label class="opt" data-i="3"><input type="radio" name="q1" value="3"><span class="c">④</span><span>애굽의 곡식 창고</span></label><div class="mark"></div></section>
+<section class="q" id="q3"><h2><span class="n">3.</span>요셉이 버금 수레를 탈 때 사람들이 외친 “아브레크(무릎을 꿇으라)”와 이어지는 신약 말씀은?</h2><label class="opt" data-i="0"><input type="radio" name="q2" value="0"><span class="c">①</span><span>“너희는 세상의 소금이라” (마 5:13)</span></label><label class="opt" data-i="1"><input type="radio" name="q2" value="1"><span class="c">②</span><span>“두려워하지 말라” (눅 2:10)</span></label><label class="opt" data-i="2"><input type="radio" name="q2" value="2"><span class="c">③</span><span>“항상 기뻐하라” (살전 5:16)</span></label><label class="opt" data-i="3"><input type="radio" name="q2" value="3"><span class="c">④</span><span>“모든 무릎을 예수의 이름에 꿇게 하시고” (빌 2:10)</span></label><div class="mark"></div></section>
+<section class="q" id="q4"><h2><span class="n">4.</span>꿈을 풀어 달라는 바로에게 요셉이 한 첫 대답 “빌아다이”의 뜻은?</h2><label class="opt" data-i="0"><input type="radio" name="q3" value="0"><span class="c">①</span><span>내가 풀겠나이다</span></label><label class="opt" data-i="1"><input type="radio" name="q3" value="1"><span class="c">②</span><span>내가 아니라 (하나님께서)</span></label><label class="opt" data-i="2"><input type="radio" name="q3" value="2"><span class="c">③</span><span>꿈은 둘이니이다</span></label><label class="opt" data-i="3"><input type="radio" name="q3" value="3"><span class="c">④</span><span>평안하소서</span></label><div class="mark"></div></section>
+<section class="q" id="q5"><h2><span class="n">5.</span>바로가 요셉에게 준 새 이름 ‘사브낫바네아’를 히브리어 ‘차판(숨기다)’에서 읽으면 어떤 뜻일까요?</h2><label class="opt" data-i="0"><input type="radio" name="q4" value="0"><span class="c">①</span><span>곡식을 파는 자</span></label><label class="opt" data-i="1"><input type="radio" name="q4" value="1"><span class="c">②</span><span>꿈꾸는 자</span></label><label class="opt" data-i="2"><input type="radio" name="q4" value="2"><span class="c">③</span><span>숨겨진 것을 풀어 주는 자</span></label><label class="opt" data-i="3"><input type="radio" name="q4" value="3"><span class="c">④</span><span>높이 들린 자</span></label><div class="mark"></div></section>
+<section class="q" id="q6"><h2><span class="n">6.</span>흉년 때 바로가 백성에게 한 말 “요셉에게 가서 그가 너희에게 이르는 대로 하라”(41:55)와 꼭 닮은 신약의 말은?</h2><label class="opt" data-i="0"><input type="radio" name="q5" value="0"><span class="c">①</span><span>“무슨 말씀을 하시든지 그대로 하라” (요 2:5)</span></label><label class="opt" data-i="1"><input type="radio" name="q5" value="1"><span class="c">②</span><span>“일어나 네 상을 가지고 걸어가라” (막 2:11)</span></label><label class="opt" data-i="2"><input type="radio" name="q5" value="2"><span class="c">③</span><span>“가서 너도 이와 같이 하라” (눅 10:37)</span></label><label class="opt" data-i="3"><input type="radio" name="q5" value="3"><span class="c">④</span><span>“깨어 있으라” (마 24:42)</span></label><div class="mark"></div></section>
+<section class="q" id="q7"><h2><span class="n">7.</span>42:6에서 요셉을 부르는 말 ‘마쉬비르’의 뜻과, 그것이 가리키는 예수님의 모습으로 알맞은 것은?</h2><label class="opt" data-i="0"><input type="radio" name="q6" value="0"><span class="c">①</span><span>재판하는 자 — 심판하시는 주님</span></label><label class="opt" data-i="1"><input type="radio" name="q6" value="1"><span class="c">②</span><span>곡식을 나누어 주는 자 — 생명의 빵을 주시는 예슈아</span></label><label class="opt" data-i="2"><input type="radio" name="q6" value="2"><span class="c">③</span><span>꿈을 푸는 자 — 지혜의 근원이신 주님</span></label><label class="opt" data-i="3"><input type="radio" name="q6" value="3"><span class="c">④</span><span>문을 지키는 자 — 양의 문이신 주님</span></label><div class="mark"></div></section>
+<section class="q" id="q8"><h2><span class="n">8.</span>형제들에게 버림받은 요셉이 이방 땅에서 이방 여인 아스낫을 아내로 맞은 것이 보여 주는 그림은?</h2><label class="opt" data-i="0"><input type="radio" name="q7" value="0"><span class="c">①</span><span>하나님이 이스라엘을 버리셨다</span></label><label class="opt" data-i="1"><input type="radio" name="q7" value="1"><span class="c">②</span><span>요셉이 애굽 종교를 받아들였다</span></label><label class="opt" data-i="2"><input type="radio" name="q7" value="2"><span class="c">③</span><span>요셉이 장자권을 잃었다</span></label><label class="opt" data-i="3"><input type="radio" name="q7" value="3"><span class="c">④</span><span>예슈아는 유대인의 왕이시며 이방인 교회의 머리이시다</span></label><div class="mark"></div></section>
+<section class="q" id="q9"><h2><span class="n">9.</span>요셉의 창고에 쌓인 곡식이 “바다의 모래 같이” 많았다(41:49)는 표현은 어떤 언약과 이어질까요?</h2><label class="opt" data-i="0"><input type="radio" name="q8" value="0"><span class="c">①</span><span>아브라함 언약 (창 22:17)</span></label><label class="opt" data-i="1"><input type="radio" name="q8" value="1"><span class="c">②</span><span>노아 언약 (창 9:11)</span></label><label class="opt" data-i="2"><input type="radio" name="q8" value="2"><span class="c">③</span><span>시내산 언약 (출 19:5)</span></label><label class="opt" data-i="3"><input type="radio" name="q8" value="3"><span class="c">④</span><span>다윗 언약 (삼하 7:16)</span></label><div class="mark"></div></section>
+<section class="q" id="q10"><h2><span class="n">10.</span>형들의 자루에 돈이 그대로 돌아왔을 때(42:25–28), 아직 회개를 다 하지 않은 형들에게 먼저 값없이 준 은혜와 이어지는 말씀은?</h2><label class="opt" data-i="0"><input type="radio" name="q9" value="0"><span class="c">①</span><span>“믿음이 행함이 없으면 죽은 것이라” (약 2:17)</span></label><label class="opt" data-i="1"><input type="radio" name="q9" value="1"><span class="c">②</span><span>“사람이 무엇으로 심든지 그대로 거두리라” (갈 6:7)</span></label><label class="opt" data-i="2"><input type="radio" name="q9" value="2"><span class="c">③</span><span>“우리가 아직 죄인 되었을 때에 그리스도께서 우리를 위하여 죽으심으로” (롬 5:8)</span></label><label class="opt" data-i="3"><input type="radio" name="q9" value="3"><span class="c">④</span><span>“네 길을 여호와께 맡기라” (시 37:5)</span></label><div class="mark"></div></section>
+<section class="q" id="q11"><h2><span class="n">11.</span>두려워하는 형들에게 요셉의 청지기가 한 말은? (43:23)</h2><label class="opt" data-i="0"><input type="radio" name="q10" value="0"><span class="c">①</span><span>“너희는 정탐꾼이라”</span></label><label class="opt" data-i="1"><input type="radio" name="q10" value="1"><span class="c">②</span><span>“너희 돈은 내가 이미 받았느니라”</span></label><label class="opt" data-i="2"><input type="radio" name="q10" value="2"><span class="c">③</span><span>“너희 막내를 내게로 데려오라”</span></label><label class="opt" data-i="3"><input type="radio" name="q10" value="3"><span class="c">④</span><span>“너희가 어찌하여 선을 악으로 갚느냐”</span></label><div class="mark"></div></section>
+<section class="q" id="q12"><h2><span class="n">12.</span>베냐민을 데려가겠다며 “내가 그를 위하여 담보가 되오리니”(43:9) 하고 자기 생명을 건 사람은?</h2><label class="opt" data-i="0"><input type="radio" name="q11" value="0"><span class="c">①</span><span>르우벤</span></label><label class="opt" data-i="1"><input type="radio" name="q11" value="1"><span class="c">②</span><span>시므온</span></label><label class="opt" data-i="2"><input type="radio" name="q11" value="2"><span class="c">③</span><span>레위</span></label><label class="opt" data-i="3"><input type="radio" name="q11" value="3"><span class="c">④</span><span>유다</span></label><div class="mark"></div></section>
+<section class="q" id="q13"><h2><span class="n">13.</span>요셉(창 43:30), 솔로몬 앞의 참 어머니(왕상 3:26), 하나님(호 11:8)을 한 줄로 묶는 히브리어 ‘케마르’의 뜻은?</h2><label class="opt" data-i="0"><input type="radio" name="q12" value="0"><span class="c">①</span><span>기뻐 춤추다</span></label><label class="opt" data-i="1"><input type="radio" name="q12" value="1"><span class="c">②</span><span>숨기다</span></label><label class="opt" data-i="2"><input type="radio" name="q12" value="2"><span class="c">③</span><span>(긍휼로) 마음이 타오르다</span></label><label class="opt" data-i="3"><input type="radio" name="q12" value="3"><span class="c">④</span><span>돌아오다</span></label><div class="mark"></div></section>
+<section class="q" id="q14"><h2><span class="n">14.</span>“요셉은 그의 형들을 알아보았으나 그들은 요셉을 알아보지 못하더라”(42:8)를 오늘 교회에 바르게 적용한 것은?</h2><label class="opt" data-i="0"><input type="radio" name="q13" value="0"><span class="c">①</span><span>유대인은 예수님을 알아보지 못했으니 정죄해야 한다</span></label><label class="opt" data-i="1"><input type="radio" name="q13" value="1"><span class="c">②</span><span>형들은 여전히 ‘그의 형제’였고 요셉은 그들을 먹였다. 교회는 유대인의 눈이 열리기를 기도할 자리에 선다</span></label><label class="opt" data-i="2"><input type="radio" name="q13" value="2"><span class="c">③</span><span>형들은 끝까지 요셉을 알아보지 못했다</span></label><label class="opt" data-i="3"><input type="radio" name="q13" value="3"><span class="c">④</span><span>요셉은 형들에게 복수하려고 정체를 숨겼다</span></label><div class="mark"></div></section>
+<section class="q" id="q15"><h2><span class="n">15.</span>스데반은 요셉 이야기를 “( ) 요셉이 그 형제들에게 알려지게 되고”(행 7:13)라고 요약했습니다. 빈칸에 들어갈 말은?</h2><label class="opt" data-i="0"><input type="radio" name="q14" value="0"><span class="c">①</span><span>두 번째에</span></label><label class="opt" data-i="1"><input type="radio" name="q14" value="1"><span class="c">②</span><span>처음에</span></label><label class="opt" data-i="2"><input type="radio" name="q14" value="2"><span class="c">③</span><span>사흘 만에</span></label><label class="opt" data-i="3"><input type="radio" name="q14" value="3"><span class="c">④</span><span>마지막에</span></label><div class="mark"></div></section>
+<section class="q" id="q16"><h2><span class="n">16.</span>탈무드 수카 52a가 말하는 ‘요셉의 아들 메시아’와 ‘다윗의 아들 메시아’에 대해 강의가 내린 결론은?</h2><label class="opt" data-i="0"><input type="radio" name="q15" value="0"><span class="c">①</span><span>서로 다른 두 사람의 메시아다</span></label><label class="opt" data-i="1"><input type="radio" name="q15" value="1"><span class="c">②</span><span>두 메시아 모두 아직 오지 않았다</span></label><label class="opt" data-i="2"><input type="radio" name="q15" value="2"><span class="c">③</span><span>요셉과 다윗 자신을 가리킨다</span></label><label class="opt" data-i="3"><input type="radio" name="q15" value="3"><span class="c">④</span><span>두 사람이 아니라 한 분 예슈아의 초림(고난)과 재림(다스림)이다</span></label><div class="mark"></div></section>
+<section class="q" id="q17"><h2><span class="n">17.</span>하누카(수전절)에 대한 설명으로 맞는 것은?</h2><label class="opt" data-i="0"><input type="radio" name="q16" value="0"><span class="c">①</span><span>레위기 23장에 나오는 일곱 절기 가운데 하나다</span></label><label class="opt" data-i="1"><input type="radio" name="q16" value="1"><span class="c">②</span><span>주전 164년 키슬레브월 25일, 더럽혀진 성전을 다시 봉헌한 일을 기념한다</span></label><label class="opt" data-i="2"><input type="radio" name="q16" value="2"><span class="c">③</span><span>출애굽을 기념하는 절기다</span></label><label class="opt" data-i="3"><input type="radio" name="q16" value="3"><span class="c">④</span><span>솔로몬 성전을 처음 봉헌한 날을 기념한다</span></label><div class="mark"></div></section>
+<section class="q" id="q18"><h2><span class="n">18.</span>요한복음 10:22–23에 따르면 예수님은 수전절에 어디에 계셨나요?</h2><label class="opt" data-i="0"><input type="radio" name="q17" value="0"><span class="c">①</span><span>갈릴리 바닷가</span></label><label class="opt" data-i="1"><input type="radio" name="q17" value="1"><span class="c">②</span><span>베다니 나사로의 집</span></label><label class="opt" data-i="2"><input type="radio" name="q17" value="2"><span class="c">③</span><span>예루살렘 성전 안 솔로몬 행각</span></label><label class="opt" data-i="3"><input type="radio" name="q17" value="3"><span class="c">④</span><span>감람산</span></label><div class="mark"></div></section>
+<section class="q" id="q19"><h2><span class="n">19.</span>수전절 바로 앞, 요한복음 9장에서 예수님이 “내가 세상에 있는 동안에는 세상의 빛이로라” 하시며 하신 일은?</h2><label class="opt" data-i="0"><input type="radio" name="q18" value="0"><span class="c">①</span><span>다섯 개의 떡으로 오천 명을 먹이셨다</span></label><label class="opt" data-i="1"><input type="radio" name="q18" value="1"><span class="c">②</span><span>물로 포도주를 만드셨다</span></label><label class="opt" data-i="2"><input type="radio" name="q18" value="2"><span class="c">③</span><span>성전에서 장사하는 사람들을 내쫓으셨다</span></label><label class="opt" data-i="3"><input type="radio" name="q18" value="3"><span class="c">④</span><span>나면서 눈먼 사람의 눈을 뜨게 하셨다</span></label><div class="mark"></div></section>
+<section class="q" id="q20"><h2><span class="n">20.</span>하누카 등잔대에서 날마다 다른 등에 불을 옮겨 붙이는 아홉째 불 ‘샴마쉬’의 뜻은?</h2><label class="opt" data-i="0"><input type="radio" name="q19" value="0"><span class="c">①</span><span>섬기는 이</span></label><label class="opt" data-i="1"><input type="radio" name="q19" value="1"><span class="c">②</span><span>해</span></label><label class="opt" data-i="2"><input type="radio" name="q19" value="2"><span class="c">③</span><span>기름</span></label><label class="opt" data-i="3"><input type="radio" name="q19" value="3"><span class="c">④</span><span>봉헌된 사람</span></label><div class="mark"></div></section>
+</form>
+<footer>TIFERET.TORAH · 미케츠 주간 (5787)</footer>
+</main>
+<div class="bar"><span class="cnt" id="cnt">0 / 20 답함</span><button class="primary" id="go" type="button">채점하기</button><button class="ghost" id="again" type="button" hidden>다시 풀기</button></div>
+<script>
+(function(){
+var N=20,K="ICUhLCwpLyouKys2NDYwMjEzMTs=",A=Array.prototype.map.call(atob(K),function(ch,i){return (ch.charCodeAt(0)^(37+i))-3;});
+var f=document.getElementById('f'),cnt=document.getElementById('cnt'),go=document.getElementById('go'),again=document.getElementById('again'),nm=document.getElementById('name');
+var SK='miketz-quiz-v1';
+function picks(){var p=[];for(var i=0;i<N;i++){var c=f.querySelector('input[name=q'+i+']:checked');p.push(c?+c.value:-1);}return p;}
+function save(extra){try{localStorage.setItem(SK,JSON.stringify({p:picks(),n:nm.value,done:!!extra}));}catch(e){}}
+function count(){var k=picks().filter(function(x){return x>=0;}).length;cnt.textContent=k+' / '+N+' 답함';return k;}
+f.addEventListener('change',function(){count();save(false);});nm.addEventListener('input',function(){save(document.body.classList.contains('done'));});
+function grade(scroll){
+  var p=picks(),ok=0,wrong=[];
+  for(var i=0;i<N;i++){
+    var q=document.getElementById('q'+(i+1)),m=q.querySelector('.mark');
+    q.querySelectorAll('.opt').forEach(function(l){var j=+l.dataset.i;l.classList.toggle('right',j===A[i]);l.classList.toggle('wrong',j===p[i]&&j!==A[i]);});
+    q.querySelectorAll('input').forEach(function(x){x.disabled=true;});
+    if(p[i]===A[i]){ok++;m.className='mark o';m.textContent='⭕ 정답';}
+    else{wrong.push(i+1);m.className='mark x';m.textContent=(p[i]<0?'❌ 답하지 않음':'❌ 오답')+' · 정답은 '+'①②③④'.charAt(A[i]);}
+  }
+  document.body.classList.add('done');
+  var r=document.getElementById('result');r.style.display='block';
+  document.getElementById('who').textContent=(nm.value.trim()?nm.value.trim()+' 님의 결과':'채점 결과');
+  document.getElementById('score').textContent=ok+' / '+N;
+  document.getElementById('sub').textContent=(ok*5)+'점 · '+(ok===N?'모두 맞히셨습니다!':'틀린 문제를 눌러 다시 살펴보세요');
+  document.getElementById('wrongs').innerHTML=wrong.length?('틀린 문제: '+wrong.map(function(n){return '<a href="#q'+n+'">'+n+'번</a>';}).join(' · ')):'';
+  document.getElementById('intro').style.display='none';
+  go.hidden=true;again.hidden=false;cnt.textContent=ok+' / '+N+' 정답';
+  save(true);if(scroll)window.scrollTo({top:0,behavior:'smooth'});
+}
+go.addEventListener('click',function(){
+  var k=count();
+  if(k<N&&!confirm('아직 '+(N-k)+'문제를 풀지 않았어요. 그래도 채점할까요?'))return;
+  grade(true);
+});
+again.addEventListener('click',function(){
+  if(!confirm('답을 모두 지우고 처음부터 다시 풀까요?'))return;
+  f.reset();f.querySelectorAll('input').forEach(function(x){x.disabled=false;});
+  f.querySelectorAll('.opt').forEach(function(l){l.classList.remove('right','wrong');});
+  document.body.classList.remove('done');document.getElementById('result').style.display='none';document.getElementById('intro').style.display='';
+  go.hidden=false;again.hidden=true;count();save(false);window.scrollTo({top:0,behavior:'smooth'});
+});
+try{var s=JSON.parse(localStorage.getItem(SK)||'null');if(s){nm.value=s.n||'';(s.p||[]).forEach(function(v,i){if(v>=0){var x=f.querySelector('input[name=q'+i+'][value="'+v+'"]');if(x)x.checked=true;}});count();if(s.done)grade(false);}}catch(e){}
+})();
+</script>
+</body></html>
